@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9ddcf">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Block Tray">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Block Tray</title>
+  <link rel="manifest" href="manifest.webmanifest?v=1">
+  <link rel="icon" href="icons/icon-192.png?v=1">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+  <link rel="stylesheet" href="styles.css?v=23">
+  <script defer src="blocks.js?v=6"></script>
+  <script defer src="app.js?v=37"></script>
+</head>
+<body>
+  <main class="play-table" aria-label="Block Tray" data-mode="free">
+    <canvas id="board" tabindex="0" aria-label="Wooden blocks on a cotton canvas play mat"
+      aria-describedby="board-controls"></canvas>
+    <div class="goal-feedback" aria-hidden="true"></div>
+    <div class="play-controls">
+      <div class="mode-group">
+      <div id="play-mode" class="mode-switch" role="radiogroup" aria-label="Play mode">
+        <button class="mode-option" type="button" role="radio" data-mode="free" aria-checked="true">Free Play</button>
+        <button class="mode-option sign-option" type="button" role="radio" data-mode="add" aria-checked="false"
+          aria-label="Adding">+</button>
+        <button class="mode-option sign-option" type="button" role="radio" data-mode="sub" aria-checked="false"
+          aria-label="Taking away">&minus;</button>
+        <button class="mode-option sign-option" type="button" role="radio" data-mode="mix" aria-checked="false"
+          aria-label="Adding and taking away">&plusmn;</button>
+      </div>
+      <div id="level" class="mode-switch level-switch" role="radiogroup" aria-label="Numbers up to" hidden>
+        <button class="mode-option level-option" type="button" role="radio" data-level="10" aria-checked="true">10</button>
+        <button class="mode-option level-option" type="button" role="radio" data-level="20" aria-checked="false">20</button>
+      </div>
+      </div>
+      <p id="goal-equation" class="goal-equation" hidden></p>
+      <div class="play-actions">
+        <button id="goal-action" class="goal-action play-button" type="button" aria-label="Check answer" hidden>
+          <span class="check-icon" aria-hidden="true"></span>
+          <svg class="next-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/>
+          </svg>
+        </button>
+        <button id="sound" class="sound play-button" type="button" aria-label="Wooden sounds" aria-pressed="false"
+          title="Enable wooden sounds">
+          <span class="speaker" aria-hidden="true"></span>
+          <span class="sound-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <audio id="block-tap" src="wooden-tap.wav?v=1" preload="auto" hidden></audio>
+    <p class="hidden" id="board-controls">
+      Drag pieces onto the mat. Drag a wooden frame to move its five blocks together.
+      With the keyboard, use the arrows to choose a block. Press Enter to pick it up,
+      use the arrows to move it, and press Enter to place it. Press Delete to return it to the tray.
+    </p>
+    <p class="hidden" id="status" role="status"></p>
+  </main>
+</body>
+</html>
